@@ -1,0 +1,702 @@
+{
+  "info": {
+    "_postman_id": "3d3ca9f5-5f51-4dc4-9ea1-9c1fbf3f0f2d",
+    "name": "Appraisal System APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "managerId",
+      "value": "1"
+    },
+    {
+      "key": "employeeId",
+      "value": "1"
+    },
+    {
+      "key": "cycleId",
+      "value": "1"
+    },
+    {
+      "key": "goalId",
+      "value": "1"
+    },
+    {
+      "key": "evaluationId",
+      "value": "1"
+    },
+    {
+      "key": "appraisalId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (auth path)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hr@example.com\",\n  \"password\": \"hr123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login (api/auth path)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"employee@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "HR",
+      "item": [
+        {
+          "name": "Bootstrap HR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"HR Admin\",\n  \"email\": \"hr2@example.com\",\n  \"password\": \"hr123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/hr/bootstrap",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hr",
+                "bootstrap"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assign User - Manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Manager One\",\n  \"email\": \"manager1@example.com\",\n  \"password\": \"manager123\",\n  \"role\": \"MANAGER\",\n  \"permissions\": [\"TEAM_READ\", \"APPRAISAL_REVIEW\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/hr/assign-user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hr",
+                "assign-user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assign User - Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Employee One\",\n  \"email\": \"emp1@example.com\",\n  \"password\": \"emp123\",\n  \"role\": \"EMPLOYEE\",\n  \"permissions\": [\"SELF_EVALUATION_READ\", \"SELF_EVALUATION_WRITE\", \"GOAL_READ\", \"GOAL_WRITE\"],\n  \"department\": \"Engineering\",\n  \"designation\": \"Software Engineer\",\n  \"managerId\": {{managerId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/hr/assign-user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hr",
+                "assign-user"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manager",
+      "item": [
+        {
+          "name": "Get All Managers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/manager",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "manager"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Manager By Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/manager/{{managerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "manager",
+                "{{managerId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Manager Two\",\n  \"email\": \"manager2@example.com\",\n  \"password\": \"manager123\",\n  \"permissions\": \"TEAM_READ,APPRAISAL_REVIEW\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/manager",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "manager"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Team By Manager",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/manager/team/{{managerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "manager",
+                "team",
+                "{{managerId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Review Appraisal",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/manager/review/{{appraisalId}}?feedback=Good%20work&rating=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "manager",
+                "review",
+                "{{appraisalId}}"
+              ],
+              "query": [
+                {
+                  "key": "feedback",
+                  "value": "Good work"
+                },
+                {
+                  "key": "rating",
+                  "value": "4"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employee",
+      "item": [
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Emp Two\",\n  \"email\": \"emp2@example.com\",\n  \"password\": \"emp123\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Developer\",\n  \"role\": \"EMPLOYEE\",\n  \"permissions\": \"GOAL_READ,SELF_EVALUATION_WRITE\",\n  \"manager\": {\n    \"id\": {{managerId}}\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/employee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employee"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/employee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employee"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Employee By Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/employee/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employee",
+                "{{employeeId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Emp Two Updated\",\n  \"email\": \"emp2@example.com\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Senior Developer\",\n  \"manager\": {\n    \"id\": {{managerId}}\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/employee/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employee",
+                "{{employeeId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Employee",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/employee/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employee",
+                "{{employeeId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appraisal Cycle",
+      "item": [
+        {
+          "name": "Create Cycle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"FY 2026\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-12-31\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cycles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cycles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Cycles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/cycles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cycles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Cycle By Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/cycles/{{cycleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cycles",
+                "{{cycleId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Cycle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"FY 2026 Updated\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-12-31\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cycles/{{cycleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cycles",
+                "{{cycleId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Cycle",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/cycles/{{cycleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cycles",
+                "{{cycleId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Goals",
+      "item": [
+        {
+          "name": "Create Goal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Improve code quality\",\n  \"description\": \"Reduce bugs by 30%\",\n  \"targetDate\": \"2026-09-30\",\n  \"managerRemarks\": \"Track monthly\",\n  \"employeeRemarks\": \"Will deliver\",\n  \"status\": \"IN_PROGRESS\",\n  \"progress\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/goals/employee/{{employeeId}}/cycle/{{cycleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "goals",
+                "employee",
+                "{{employeeId}}",
+                "cycle",
+                "{{cycleId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Goals By Employee",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/goals/employee/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "goals",
+                "employee",
+                "{{employeeId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Goals By Cycle",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/goals/cycle/{{cycleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "goals",
+                "cycle",
+                "{{cycleId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Goal",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Improve code quality\",\n  \"description\": \"Reduce bugs by 30%\",\n  \"targetDate\": \"2026-10-31\",\n  \"managerRemarks\": \"On track\",\n  \"employeeRemarks\": \"Progressing well\",\n  \"status\": \"IN_PROGRESS\",\n  \"progress\": 60\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/goals/{{goalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "goals",
+                "{{goalId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Goal",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/goals/{{goalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "goals",
+                "{{goalId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Self Evaluation",
+      "item": [
+        {
+          "name": "Save Draft Evaluation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"achievements\": \"Delivered 3 major features\",\n  \"improvements\": \"Need better estimation\",\n  \"organizationWork\": \"Mentored interns\",\n  \"skills\": \"Java, Spring Boot, SQL\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/employee/{{employeeId}}/cycle/{{cycleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "employee",
+                "{{employeeId}}",
+                "cycle",
+                "{{cycleId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit Evaluation",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/submit/{{evaluationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "submit",
+                "{{evaluationId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Evaluations By Employee",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/employee/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "employee",
+                "{{employeeId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Evaluations By Cycle",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/cycle/{{cycleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "cycle",
+                "{{cycleId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Evaluation",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/{{evaluationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "{{evaluationId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
